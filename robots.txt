@@ -60,3 +60,42 @@ Disallow: /
 
 User-agent: *
 Disallow:
+
+User-agent: Claude-SearchBot
+Disallow: /
+
+User-agent: Claude-User
+Disallow: /
+
+User-agent: Claude-Agent
+Disallow: /
+
+User-agent: Perplexity-User
+Disallow: /
+
+User-agent: Google-Agent
+Disallow: /
+
+User-agent: Google-GeminiNotebook
+Disallow: /
+
+User-agent: OAI-AdsBot
+Disallow: /
+
+User-agent: MistralAI-Training
+Disallow: /
+
+User-agent: DuckAssistBot
+Disallow: /
+
+User-agent: ExaUser
+Disallow: /
+
+User-agent: meta-webindexer
+Disallow: /
+
+User-agent: Timpibot
+Disallow: /
+
+User-agent: FirecrawlAgent
+Disallow: /
