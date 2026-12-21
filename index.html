@@ -25,7 +25,7 @@ body{background:radial-gradient(ellipse 90% 60% at 50% 38%,rgba(216,218,222,.13)
 #gl{position:fixed;inset:0;width:100%;height:100%;display:block}
 #tendrils{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:5}
 #vignette{position:fixed;inset:0;pointer-events:none;z-index:2;background:radial-gradient(ellipse at center,transparent 48%,rgba(0,0,0,.38) 78%,rgba(0,0,0,.72) 100%)}
-#loader{position:fixed;inset:0;background:var(--bg);z-index:60;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:18px;transition:opacity .45s ease,visibility .45s}
+#loader{display:none}
 #loader.done{opacity:0;visibility:hidden}
 #loader .l-name{font-family:Unbounded,Archivo,sans-serif;font-weight:900;font-size:clamp(22px,5vw,40px);letter-spacing:.06em;text-shadow:0 0 28px rgba(255,255,255,.35)}
 #loader .l-bar{width:min(260px,60vw);height:2px;background:rgba(255,255,255,.12);overflow:hidden}
@@ -62,6 +62,7 @@ nav.jumps button:hover,nav.jumps button:focus-visible{border-color:rgba(255,255,
 .scene{position:fixed;inset:0;z-index:10;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:84px 20px 96px;opacity:0;visibility:hidden;pointer-events:none;overflow:hidden}
 .scene.active{will-change:transform,opacity}
 .scene.active{pointer-events:auto}
+.scene[data-scene="0"]{opacity:1;visibility:visible}
 .scene[data-scene="8"]{padding-top:66px;padding-bottom:88px}
 .scene[hidden]{display:none!important}
 .label{font-family:"JetBrains Mono",monospace;font-size:11px;letter-spacing:.34em;text-transform:uppercase;color:#ECEDEA;margin-bottom:14px;text-shadow:0 0 18px rgba(255,255,255,.28),0 2px 12px #000}
@@ -75,6 +76,16 @@ nav.jumps button:hover,nav.jumps button:focus-visible{border-color:rgba(255,255,
 .scroll-hint{font-family:"JetBrains Mono",monospace;font-size:11px;letter-spacing:.3em;text-transform:uppercase;color:var(--muted);animation:bob 2.6s ease-in-out infinite}
 @keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(7px)}}
 .hold-hint{font-family:"JetBrains Mono",monospace;font-size:10px;letter-spacing:.22em;text-transform:uppercase;color:#9A9DA2;text-shadow:0 2px 12px #000}
+.pieces-line{font-family:"JetBrains Mono",monospace;font-size:10.5px;letter-spacing:.18em;text-transform:uppercase;color:#C9CCD1;text-shadow:0 2px 12px #000,0 0 18px rgba(255,255,255,.22);line-height:1.9;max-width:92vw}
+#journeyBar{position:fixed;top:0;left:0;right:0;height:2px;z-index:40;pointer-events:none;background:linear-gradient(90deg,#777B82,#FFFFFF);box-shadow:0 0 14px rgba(255,255,255,.75);transform:scaleX(0);transform-origin:0 50%}
+@keyframes introRise{from{opacity:0;transform:translateY(28px) scale(.97)}to{opacity:1;transform:none}}
+@keyframes letterIn{from{opacity:0;transform:translateY(48px) rotate(4deg) scale(.8);text-shadow:0 0 38px rgba(255,255,255,.95),0 0 90px rgba(255,255,255,.5)}to{opacity:1;transform:none}}
+@keyframes hudIn{from{opacity:0;transform:translateY(-10px)}to{opacity:1;transform:none}}
+.scene[data-scene="0"] .label{animation:introRise .8s cubic-bezier(.2,.9,.25,1) .05s backwards}
+#nameBig .ltr{animation:letterIn .95s cubic-bezier(.18,1.25,.3,1) backwards}
+#nameBig .ltr:nth-child(1){animation-delay:.14s}#nameBig .ltr:nth-child(2){animation-delay:.21s}#nameBig .ltr:nth-child(3){animation-delay:.28s}#nameBig .ltr:nth-child(4){animation-delay:.35s}#nameBig .ltr:nth-child(5){animation-delay:.42s}#nameBig .ltr:nth-child(6){animation-delay:.49s}#nameBig .ltr:nth-child(7){animation-delay:.56s}
+.open-sub{animation:introRise .9s cubic-bezier(.2,.9,.25,1) .66s backwards}
+.hud{animation:hudIn 1s cubic-bezier(.2,.9,.25,1) .4s backwards}
 /* avatar piece */
 .avatar-wrap{position:relative;width:min(300px,68vw);aspect-ratio:1}
 .avatar-wrap img.av{width:100%;height:100%;border-radius:50%;object-fit:cover;border:1px solid rgba(255,255,255,.28);box-shadow:0 30px 80px rgba(0,0,0,.68),0 0 90px rgba(255,255,255,.20),inset 0 0 0 1px rgba(255,255,255,.12)}
@@ -213,12 +224,16 @@ nav.jumps button{padding:10px 11px;min-height:44px;font-size:10px;letter-spacing
 .card-sec .sub-label{margin-bottom:5px}.card-body{padding-bottom:16px}.card-btns{margin-top:12px}
 .btn{min-height:44px}}
 @media(max-width:640px),(pointer:coarse){#scrollSpace{height:780vh;height:780svh}html,body{overscroll-behavior-y:none}}
-.perf-low .chip,.perf-low nav.jumps button,.perf-low .panel,.perf-low #finalCard,.perf-tablet .chip,.perf-tablet nav.jumps button,.perf-tablet .panel,.perf-tablet #finalCard{backdrop-filter:none;-webkit-backdrop-filter:none}
-.perf-low .chip,.perf-tablet .chip{background:rgba(10,10,12,.88)}
-.perf-low nav.jumps button,.perf-tablet nav.jumps button{background:rgba(12,12,14,.9)}
-.perf-low .panel,.perf-tablet .panel{background:linear-gradient(160deg,rgba(28,28,31,.94),rgba(8,8,10,.96))}
-.perf-low #finalCard,.perf-tablet #finalCard{background:linear-gradient(165deg,rgba(34,34,38,.97),rgba(16,16,18,.98) 34%,rgba(5,5,6,.99))}
-.perf-low .reactive-name .ltr,.perf-tablet .reactive-name .ltr{will-change:auto}
+.perf-tablet .chip{-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.perf-tablet nav.jumps button{-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.perf-tablet .panel{-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+.perf-tablet #finalCard{-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
+.perf-low .chip,.perf-low nav.jumps button,.perf-low .panel,.perf-low #finalCard,.perf-lite .chip,.perf-lite nav.jumps button,.perf-lite .panel,.perf-lite #finalCard{backdrop-filter:none;-webkit-backdrop-filter:none}
+.perf-low .chip,.perf-lite .chip{background:rgba(10,10,12,.88)}
+.perf-low nav.jumps button,.perf-lite nav.jumps button{background:rgba(12,12,14,.9)}
+.perf-low .panel,.perf-lite .panel{background:linear-gradient(160deg,rgba(28,28,31,.94),rgba(8,8,10,.96))}
+.perf-low #finalCard,.perf-lite #finalCard{background:linear-gradient(165deg,rgba(34,34,38,.97),rgba(16,16,18,.98) 34%,rgba(5,5,6,.99))}
+.perf-low .reactive-name .ltr,.perf-lite .reactive-name .ltr{will-change:auto}
 /* tablet (iPad / coarse-pointer 641px+): desktop-ish layout, touch scroll
    distance, height-capped pieces so landscape never clips a scene */
 html.is-tablet #scrollSpace{height:780vh;height:780svh}
@@ -255,7 +270,7 @@ html.is-tablet .card-sec .sub-label{margin-bottom:5px}
 html.is-tablet .card-btns{margin-top:12px}
 html.is-tablet .btn{min-height:46px}
 }
-@media(prefers-reduced-motion:reduce){.scroll-hint,.avatar-wrap .ring,#loader .l-bar i{animation:none}}
+@media(prefers-reduced-motion:reduce){.scroll-hint,.avatar-wrap .ring,#loader .l-bar i,.scene[data-scene="0"] .label,#nameBig .ltr,.open-sub,.hud{animation:none}}
 </style>
 </head>
 <body>
@@ -263,6 +278,7 @@ html.is-tablet .btn{min-height:46px}
 <canvas id="gl" aria-hidden="true"></canvas>
 <div id="vignette" aria-hidden="true"></div>
 <canvas id="tendrils" aria-hidden="true"></canvas>
+<div id="journeyBar" aria-hidden="true"></div>
 
 <header class="hud" id="hudTop">
   <div class="brand copyable" data-copy="name" role="button" tabindex="0" title="Copy display name">MσɳσƙαI</div>
@@ -280,6 +296,7 @@ html.is-tablet .btn{min-height:46px}
     <span class="chip"><span class="dot offline" data-status-dot></span><span data-status-text>Connecting…</span><span class="upd" data-updated></span></span>
     <div class="scroll-hint">Scroll — fly forward ↓</div>
     <div class="hold-hint">Hold anywhere to breathe in · release</div>
+    <div class="pieces-line">Avatar · Name · Status · Activity · Tag · Titles · Age · Profile ↓</div>
   </div>
 </section>
 
@@ -433,13 +450,15 @@ var isMobile=isTablet||Math.min(window.innerWidth,window.innerHeight)<640||coars
    ?perf=low|tablet|mid|high forces a tier. */
 var PERF=(function(){
   var cores=navigator.hardwareConcurrency||0,mem=navigator.deviceMemory||0;
-  var forced=(location.search.match(/[?&]perf=(low|tablet|mid|high)\b/)||[])[1]||null;
+  var forced=(location.search.match(/[?&]perf=(low|lite|tablet|mid|high)\b/)||[])[1]||null;
   var tier=forced||(isTablet?"tablet":(!isMobile?"high":(((mem&&mem<=4)||(cores&&cores<=4))?"low":"mid")));
   var profiles={
     low:{dpr:1.5,tendrilDpr:1.5,galaxy:500,tunnel:192,shards:5,filaments:4,sparks:14,
          samples:0,renderScale:1,simple:1,scrambleMs:90,scrambleEvery:10400},
-    tablet:{dpr:1.5,tendrilDpr:1.5,galaxy:900,tunnel:320,shards:8,filaments:6,sparks:24,
-         samples:0,renderScale:.85,simple:1,scrambleMs:60,scrambleEvery:7800},
+    tablet:{dpr:1.5,tendrilDpr:1.6,galaxy:1250,tunnel:480,shards:11,filaments:9,sparks:44,
+         samples:0,renderScale:.95,simple:0,scrambleMs:42,scrambleEvery:5200},
+    lite:{dpr:1.5,tendrilDpr:1.5,galaxy:750,tunnel:280,shards:7,filaments:6,sparks:24,
+         samples:0,renderScale:.9,simple:1,scrambleMs:60,scrambleEvery:7800},
     mid:{dpr:2,tendrilDpr:2,galaxy:1250,tunnel:480,shards:11,filaments:8,sparks:40,
          samples:4,renderScale:1,simple:0,scrambleMs:42,scrambleEvery:5200},
     high:{dpr:1.35,tendrilDpr:1.6,galaxy:3000,tunnel:1250,shards:17,filaments:18,sparks:110,
@@ -448,7 +467,7 @@ var PERF=(function(){
   return{tier:tier,forced:forced,cores:cores,mem:mem,tablet:isTablet,ipad:isIPad,safari:isSafari,profiles:profiles,
          profile:profiles[tier],reason:forced?"forced":"hints",sample:null};
 })();
-var lowPower=PERF.tier==="low"||PERF.tier==="tablet"; /* cheap-fx paths: transform-only galaxy, fewer spawns */
+var lowPower=PERF.tier==="low"||PERF.tier==="lite"; /* cheap-fx paths only after evidence-based demotion */
 var presenceSeen=false,glStarted=false,scenePos=0;
 document.documentElement.classList.add("perf-"+PERF.tier);
 if(isTablet)document.documentElement.classList.add("is-tablet");
@@ -713,13 +732,27 @@ function wireCopy(id){
   });
 }
 wireCopy("#copyBtn");wireCopy("#copyBtn2");
-$("#toTop").addEventListener("click",function(){window.scrollTo({top:0,behavior:reduced?"auto":"smooth"})});
+var flight=null,flightT=0;
+function flyTo(idx){
+  var max=maxScroll();
+  var from=window.scrollY,to=max*(idx/(SCENES.length-1));
+  var dist=Math.abs(to-from);
+  if(reduced||dist<4){flight=null;flightT=0;window.scrollTo(0,to);readScroll();return}
+  var dur=Math.max(1150,Math.min(1800,650+(dist/Math.max(1,innerHeight))*240));
+  flight={from:from,to:to,idx:idx,start:performance.now(),dur:dur,lastSpawn:0};
+  lens.impulse=Math.max(lens.impulse,.55);
+}
+function cancelFlight(){if(flight){flight=null;flightT=0}}
+$("#toTop").addEventListener("click",function(){flyTo(0)});
 $$("[data-jump]").forEach(function(b){
-  b.addEventListener("click",function(){
-    var idx=parseInt(b.dataset.jump,10);
-    var max=maxScroll();
-    window.scrollTo({top:max*(idx/(SCENES.length-1)),behavior:reduced?"auto":"smooth"});
-  });
+  b.addEventListener("click",function(){flyTo(parseInt(b.dataset.jump,10))});
+});
+addEventListener("wheel",cancelFlight,{passive:true});
+addEventListener("touchstart",function(e){
+  if(!(e.target&&e.target.closest&&e.target.closest("[data-jump],#toTop")))cancelFlight();
+},{passive:true});
+addEventListener("keydown",function(e){
+  if(["ArrowDown","ArrowUp","PageDown","PageUp"," ","Home","End"].indexOf(e.key)>=0)cancelFlight();
 });
 
 /* ---------- scramble glitch ---------- */
@@ -782,7 +815,7 @@ function updateLens(now,dt){
 
 /* ---------- realistic glowing filaments from every edge ---------- */
 var tCan=$("#tendrils"),tCtx=tCan.getContext("2d");
-var filaments=[],sparks=[],ambientTimer=.25,edgeCursor=0;
+var filaments=[],sparks=[],ambientTimer=.12,edgeCursor=0;
 var quality={filaments:PERF.profile.filaments,sparks:PERF.profile.sparks,level:0};
 function sizeTendrils(){
   var dpr=Math.min(window.devicePixelRatio||1,PERF.profile.tendrilDpr*(quality.level>=2?.75:1));
@@ -825,7 +858,7 @@ function spawnFilament(opts){
     cx:(start.x+end.x)/2+(-dy/len)*bend,
     cy:(start.y+end.y)/2+(dx/len)*bend,
     life:-(opts.delay||0),duration:(.78+Math.random()*.58)/Math.sqrt(power),
-    fade:.5+Math.random()*.35,width:(1.05+Math.random()*1.25)*power*(isMobile?1:1.28),power:power,
+    fade:.5+Math.random()*.35,width:(1.05+Math.random()*1.25)*power*(isTablet?1.18:(isMobile?1:1.28)),power:power,
     seed:Math.random()*20,branchAt:.34+Math.random()*.42,
     branchSide:Math.random()<.5?-1:1,branchLen:42+Math.random()*105,
     branchBend:(Math.random()-.5)*54,sparkCarry:0
@@ -864,7 +897,7 @@ function filamentPoint(f,u,now){
   return{x:x+(-ty/tl)*wob,y:y+(tx/tl)*wob,tx:tx/tl,ty:ty/tl};
 }
 function strokeFilament(f,tail,head,now,widthScale,style,alpha,blur){
-  var segs=lowPower?6:(isMobile?8:14);
+  var segs=lowPower?6:(isTablet?11:(isMobile?8:14));
   tCtx.save();
   tCtx.lineCap="round";tCtx.lineJoin="round";
   tCtx.strokeStyle=style;tCtx.globalAlpha=alpha;
@@ -889,7 +922,7 @@ function drawBranch(f,head,now,alpha){
   var cx=bp.x+Math.cos(ang)*f.branchLen*.48-Math.sin(ang)*f.branchBend;
   var cy=bp.y+Math.sin(ang)*f.branchLen*.48+Math.cos(ang)*f.branchBend;
   tCtx.save();tCtx.globalCompositeOperation="lighter";tCtx.lineCap="round";
-  tCtx.shadowBlur=isMobile?0:8;tCtx.shadowColor="rgba(255,255,255,.8)";
+  tCtx.shadowBlur=(isMobile&&!isTablet)?0:7;tCtx.shadowColor="rgba(255,255,255,.8)";
   tCtx.strokeStyle="rgba(230,233,238,"+(.42*alpha)+")";tCtx.lineWidth=Math.max(.5,f.width*.48);
   tCtx.beginPath();tCtx.moveTo(bp.x,bp.y);tCtx.quadraticCurveTo(cx,cy,ex,ey);tCtx.stroke();
   tCtx.strokeStyle="rgba(255,255,255,"+(.78*alpha)+")";tCtx.lineWidth=Math.max(.35,f.width*.2);
@@ -934,10 +967,10 @@ function drawTendrils(dt,now){
   if(ambientTimer<=0){
     var tx=lens.holding?mouse.x:innerWidth*(.2+Math.random()*.6);
     var ty=lens.holding?mouse.y:innerHeight*(.18+Math.random()*.64);
-    spawnFilament({edge:edgeCursor++%4,targetX:tx,targetY:ty,power:lens.holding?1.25:.9});
-    if(Math.random()<.18)spawnFilament({targetX:tx,targetY:ty,power:.75});
-    ambientTimer=lens.holding?(lowPower?.8+Math.random()*.5:.45+Math.random()*.4)
-      :(lowPower?2.6+Math.random()*1.4:(isMobile?1.7+Math.random()*1.3:1.15+Math.random()*1.05));
+    spawnFilament({edge:edgeCursor++%4,targetX:tx,targetY:ty,power:lens.holding?1.25:.95});
+    if(Math.random()<(isMobile?.32:.18))spawnFilament({targetX:tx,targetY:ty,power:.8});
+    ambientTimer=lens.holding?(lowPower?.8+Math.random()*.5:.4+Math.random()*.35)
+      :(lowPower?1.7+Math.random()*1.1:(isMobile?.95+Math.random()*.85:1.15+Math.random()*1.05));
   }
   filaments=filaments.filter(function(f){return f.life<f.duration+f.fade});
   filaments.forEach(function(f){
@@ -957,7 +990,7 @@ function drawTendrils(dt,now){
     tCtx.restore();
     strokeFilament(f,tail,head,now,1.42,"rgba(2,2,4,.82)",alpha,0);
     tCtx.save();tCtx.globalCompositeOperation="lighter";
-    strokeFilament(f,tail,head,now,.58,"rgba(255,255,255,.96)",alpha,isMobile?0:6*f.power);
+    strokeFilament(f,tail,head,now,.58,"rgba(255,255,255,.96)",alpha,(isMobile&&!isTablet)?0:6*f.power);
     tCtx.restore();
     drawBranch(f,head,now,alpha);
     var hp=filamentPoint(f,head,now);
@@ -971,7 +1004,26 @@ function drawTendrils(dt,now){
   });
   drawSparks(dt);
 }
-if(!reduced)setTimeout(function(){spawnFromAllEdges(innerWidth/2,innerHeight/2,lowPower?3:(isMobile?4:5),.92)},650);
+function spawnSparks(x,y,count,power){
+  if(reduced)return;
+  for(var i=0;i<count&&sparks.length<quality.sparks;i++){
+    var a=Math.random()*Math.PI*2,sp=(40+Math.random()*150)*(power||1);
+    sparks.push({x:x,y:y,vx:Math.cos(a)*sp,vy:Math.sin(a)*sp-30,
+      life:.5+Math.random()*.8,age:0,size:.8+Math.random()*1.8,
+      tint:Math.random()<.3?"216,218,222":"255,255,255"});
+  }
+}
+function burstAt(x,y,power){
+  spawnFromAllEdges(x,y,lowPower?3:(isMobile?5:6),power||1);
+  spawnSparks(x,y,lowPower?8:16,power||1);
+}
+if(!reduced){
+  /* opening is alive from the first frame, before WebGL even arrives */
+  spawnFromAllEdges(innerWidth/2,innerHeight/2,lowPower?3:5,.95);
+  spawnSparks(innerWidth/2,innerHeight/2,lowPower?8:16,.9);
+  setTimeout(function(){spawnFromAllEdges(innerWidth/2,innerHeight*.42,lowPower?2:4,.9)},300);
+  setTimeout(function(){spawnSparks(innerWidth/2,innerHeight/2,lowPower?6:12,.8)},700);
+}
 
 /* ---------- pointer: stir + hold-to-breathe anywhere ---------- */
 function isInteractiveTarget(e){
@@ -983,7 +1035,7 @@ function engageBreath(x,y,type){
   lens.holding=true;lens.holdStart=now;lens.holdFrom=lens.pull;
   lens.downX=x;lens.downY=y;lens.downAt=now;lens.downType=type;lens.downScrollY=window.scrollY;
   mouse.down=true;surge=Math.max(surge,.32);
-  spawnFromAllEdges(x,y,lowPower?3:(isMobile?5:7),1.18);
+  spawnFromAllEdges(x,y,lowPower?3:(isTablet?7:(isMobile?5:7)),1.18);
 }
 function startBreath(e){
   if(reduced||e.button!==0||lens.holding||pendingBreath||isInteractiveTarget(e))return;
@@ -1006,7 +1058,7 @@ function endBreath(cancelled){
   lens.holding=false;mouse.down=false;
   lens.releaseStart=now;lens.releaseFrom=lens.pull;lens.releasePower=cancelled?.12:power;
   surge=Math.max(surge,cancelled?.18:power);
-  if(!cancelled)spawnOutward(mouse.x,mouse.y,lowPower?3:(isMobile?5:8),.85+power*.75);
+  if(!cancelled)spawnOutward(mouse.x,mouse.y,lowPower?3:(isTablet?8:(isMobile?5:8)),.85+power*.75);
 }
 addEventListener("pointerdown",startBreath,{passive:true});
 addEventListener("pointerup",function(){endBreath(false)},{passive:true});
@@ -1096,8 +1148,8 @@ var renderTarget,postScene,postCamera,postMat,pixelRatio=1,renderScale=PERF.prof
 function applyTier(tier,reason){
   if(!PERF.profiles[tier])return;
   PERF.tier=tier;PERF.profile=PERF.profiles[tier];PERF.reason=reason||PERF.reason;
-  lowPower=tier==="low"||tier==="tablet";
-  document.documentElement.classList.remove("perf-low","perf-tablet","perf-mid","perf-high");
+  lowPower=tier==="low"||tier==="lite";
+  document.documentElement.classList.remove("perf-low","perf-lite","perf-tablet","perf-mid","perf-high");
   document.documentElement.classList.add("perf-"+tier);
   quality.filaments=PERF.profile.filaments;quality.sparks=PERF.profile.sparks;
   if(filaments.length>quality.filaments)filaments.length=quality.filaments;
@@ -1122,8 +1174,9 @@ function applyTier(tier,reason){
 }
 function demoteTier(steps,reason){
   if(PERF.forced)return false;
-  var order=["low","tablet","mid","high"];
-  var next=order[Math.max(0,order.indexOf(PERF.tier)-steps)];
+  var chain={high:"mid",mid:"lite",tablet:"lite",lite:"low",low:"low"};
+  var next=PERF.tier;
+  for(var i=0;i<steps;i++)next=chain[next]||"low";
   if(next===PERF.tier)return false;
   applyTier(next,reason);return true;
 }
@@ -1136,7 +1189,7 @@ function softTexture(){
 }
 function initGL(){
   if(typeof THREE==="undefined")return;
-  renderer=new THREE.WebGLRenderer({canvas:$("#gl"),antialias:PERF.tier!=="low"&&PERF.tier!=="tablet",alpha:false,powerPreference:"high-performance"});
+  renderer=new THREE.WebGLRenderer({canvas:$("#gl"),antialias:PERF.tier!=="low"&&PERF.tier!=="lite",alpha:false,powerPreference:"high-performance"});
   pixelRatio=Math.min(devicePixelRatio||1,PERF.profile.dpr);
   renderer.setPixelRatio(pixelRatio);
   renderer.setSize(innerWidth,innerHeight);
@@ -1337,11 +1390,12 @@ card.addEventListener("pointerleave",function(){tilt.tx=0;tilt.ty=0});
 
 /* ---------- main loop: slow eased dolly with dwell ---------- */
 function smooth(a,b,x){var t=Math.max(0,Math.min(1,(x-a)/(b-a)));return t*t*(3-2*t)}
-var lastT=performance.now(),loaderDone=false;
+var lastT=performance.now(),loaderDone=false,prevTarget=0,stirAcc=0,lastBurstAt=0;
 var fpsAcc=0,fpsN=0,slowWindows=0;
 var sampleStart=0,sampleFrames=[],sampleDone=false;
 function frame(now){
   requestAnimationFrame(frame);
+if(!reduced)setTimeout(function(){if(scenes[0])scenes[0]._kickStart=performance.now()},420);
   var rawDt=(now-lastT)/1000;
   var dt=Math.min(.05,rawDt);lastT=now;
   /* tier check: sample frame times after WebGL starts. Safari/WebKit touch
@@ -1358,7 +1412,7 @@ function frame(now){
         sampleFrames.forEach(function(ms){sum+=ms;if(ms>33)longN++});
         var avgMs=sum/sampleFrames.length,longRatio=longN/sampleFrames.length;
         PERF.sample={avgMs:Math.round(avgMs*10)/10,longRatio:Math.round(longRatio*100)/100,frames:sampleFrames.length};
-        if(!PERF.forced&&(PERF.tier==="mid"||PERF.tier==="tablet")){
+        if(!PERF.forced&&(PERF.tier==="mid"||PERF.tier==="tablet"||PERF.tier==="lite")){
           if(avgMs>(fastSample?26:30)||longRatio>(fastSample?.4:.5))
             demoteTier(2,"frame-sample severe avg "+PERF.sample.avgMs+"ms");
           else if(avgMs>(fastSample?19:22)||longRatio>(fastSample?.18:.25))
@@ -1374,7 +1428,7 @@ function frame(now){
       var avg=fpsAcc/fpsN;fpsAcc=0;fpsN=0;
       /* start sharp; step down only on sustained slow frames */
       if(avg>(fastSample?.024:.027)){slowWindows++}else slowWindows=0;
-      if(slowWindows>=2&&!PERF.forced&&(PERF.tier==="mid"||PERF.tier==="tablet")){
+      if(slowWindows>=2&&!PERF.forced&&(PERF.tier==="mid"||PERF.tier==="tablet"||PERF.tier==="lite")){
         slowWindows=0;demoteTier(avg>.034?2:1,"sustained slow frames");
       }else if(slowWindows>=2&&quality.level<3){
         slowWindows=0;quality.level++;
@@ -1391,8 +1445,36 @@ function frame(now){
       }
     }
   }
-  /* slow cinematic easing toward scroll target */
-  progress+=(targetProgress-progress)*(reduced?1:Math.min(1,dt*(isMobile?7:2.1)));
+  /* animated nav flight: eased camera dolly through the intervening space */
+  if(flight){
+    var ft=Math.min(1,(now-flight.start)/flight.dur);
+    flightT=ft;
+    var fe=ft<.5?4*ft*ft*ft:1-Math.pow(-2*ft+2,3)/2;
+    window.scrollTo(0,flight.from+(flight.to-flight.from)*fe);
+    readScroll();
+    lens.impulse=Math.max(lens.impulse,.45+Math.sin(Math.PI*ft)*.4);
+    if(now-flight.lastSpawn>190){flight.lastSpawn=now;
+      spawnFilament({targetX:innerWidth*(.3+Math.random()*.4),targetY:innerHeight*(.3+Math.random()*.4),power:.9});}
+    if(ft>=1){
+      var landed=flight.idx;flight=null;flightT=0;
+      var lel=scenes[landed];
+      if(lel)lel._kickStart=now;
+      burstAt(innerWidth/2,innerHeight/2,1.1);
+    }
+  }
+  /* scroll itself stirs the scene on touch devices: finger = energy */
+  var dTarget=targetProgress-prevTarget;prevTarget=targetProgress;
+  if(isMobile&&!reduced&&Math.abs(dTarget)>.0003){
+    lens.impulse=Math.min(1,Math.max(lens.impulse,Math.min(.85,Math.abs(dTarget)*240)));
+    stirAcc+=Math.abs(dTarget)*(SCENES.length-1);
+    while(stirAcc>.34){
+      stirAcc-=.34;
+      spawnFilament({targetX:innerWidth*(.28+Math.random()*.44),targetY:innerHeight*(.28+Math.random()*.44),power:.88});
+      if(Math.random()<.55)spawnSparks(innerWidth*(.35+Math.random()*.3),innerHeight*(.35+Math.random()*.3),lowPower?4:8,.8);
+    }
+  }
+  /* slow cinematic easing toward scroll target (flight follows tighter) */
+  progress+=(targetProgress-progress)*(reduced?1:Math.min(1,dt*(flight?8:(isMobile?7:2.1))));
   if(Math.abs(targetProgress-progress)<.00005)progress=targetProgress;
   var pos=progress*(SCENES.length-1);
   scenePos=pos;
@@ -1401,18 +1483,32 @@ function frame(now){
   scenes.forEach(function(el,i){
     var d=pos-i; /* -1..1 around this scene */
     var ad=Math.abs(d);
-    if(ad>1.05&&el.hidden)return; /* far scene already parked: zero per-frame work */
-    /* dwell: fully readable while |d|<.32, eased travel between */
-    var op=1-smooth(isMobile?.36:.34,isMobile?.80:.78,ad);
+    if(ad>(flight?1.35:1.05)&&el.hidden)return; /* far scene already parked: zero per-frame work */
+    /* touch: pieces pre-visible from far, shorter dwell, longer lively travel;
+       desktop keeps its exact previous window. Flight widens both so the
+       pieces stream past visibly instead of teleporting. */
+    var dwell=isMobile?.26:.34,outer=isMobile?1.02:.78;
+    if(flight){dwell=Math.min(dwell,.22);outer=Math.max(outer,1.12)}
+    var op=1-smooth(dwell,outer,ad);
+    if(flight&&ad<1.3)op=Math.max(op,.16*(1-ad/1.3));
+    var kickBump=0;
+    if(el._kickStart){
+      var kt=(now-el._kickStart)/680;
+      if(kt>=1)el._kickStart=0;
+      else kickBump=Math.sin(Math.PI*kt)*(isMobile?1:.55);
+    }
+    if(kickBump>0)op=Math.min(1,op+.18*kickBump);
     var opStr=op.toFixed(3);
     if(el._op!==opStr){el._op=opStr;el.style.opacity=opStr}
     var vis=op>.01?"visible":"hidden";
     if(el._vis!==vis){el._vis=vis;el.style.visibility=vis}
     /* pieces approach from depth / recede past the viewer (translateZ feel) */
-    var z=d<0?d*420:d*240;
-    var y=d*46;
-    var blur=(reduced||isMobile)?0:Math.min(10,Math.max(0,(ad-.34))*16);
-    var trStr="perspective(900px) translate3d(0,"+y.toFixed(1)+"px,"+z.toFixed(1)+"px)";
+    var z=d<0?d*(isMobile?520:420):d*(isMobile?300:240);
+    var y=d*(isMobile?58:46)-kickBump*16;
+    var blur=reduced?0:(isTablet?Math.min(4,Math.max(0,ad-.4)*7):(isMobile?0:Math.min(10,Math.max(0,(ad-.34))*16)));
+    var rx=isMobile?Math.max(-8,Math.min(8,d*-7)):0;
+    var sc=1+kickBump*.055;
+    var trStr="perspective(900px) translate3d(0,"+y.toFixed(1)+"px,"+z.toFixed(1)+"px) rotateX("+rx.toFixed(2)+"deg) scale("+sc.toFixed(3)+")";
     if(el._tr!==trStr){el._tr=trStr;el.style.transform=trStr}
     var fStr=blur>.2?"blur("+blur.toFixed(1)+"px)":"";
     if(el._f!==fStr){el._f=fStr;el.style.filter=fStr}
@@ -1425,11 +1521,18 @@ function frame(now){
     if(el.getAttribute("aria-hidden")!==ariaHidden)el.setAttribute("aria-hidden",ariaHidden);
   });
   if(activeIdx!==frame._idx){
+    var firstIdx=frame._idx===undefined;
     frame._idx=activeIdx;
     $("#sectionIndex").textContent=("0"+(activeIdx+1)).slice(-2)+" / "+SCENES.length;
     $("#sectionName").textContent=SCENE_NAMES[activeIdx];
     syncVideos();
+    if(!firstIdx&&!flight&&!reduced){
+      scenes[activeIdx]._kickStart=now;
+      if(now-lastBurstAt>900){lastBurstAt=now;burstAt(innerWidth/2,innerHeight/2,.92)}
+    }
   }
+  var jb=$("#journeyBar");
+  if(jb&&Math.abs((jb._p||0)-progress)>.001){jb._p=progress;jb.style.transform="scaleX("+progress.toFixed(4)+")"}
   updateLens(now,dt);
   surge=Math.max(0,surge-dt*.55);
   /* cursor ring lerp (fine pointers only) */
@@ -1474,7 +1577,7 @@ function frame(now){
       m.rotation.x+=dt*m.userData.spin*.6;
       m.position.y+=Math.sin(t*.7+m.userData.bob)*dt*.16;
     });
-    var nextFov=58-breathe*2.2+surge*.8;
+    var nextFov=58-breathe*2.2+surge*.8+(flight?Math.sin(Math.PI*flightT)*6:0);
     if(Math.abs(camera.fov-nextFov)>.02){camera.fov=nextFov;camera.updateProjectionMatrix()}
     if(postMat&&renderTarget){
       postMat.uniforms.uPull.value=lens.pull;
